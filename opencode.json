@@ -1,0 +1,75 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "providers": {
+    "ollama": {
+      "name": "Ollama (Lokaal)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://localhost:11434/v1",
+        "apiKey": "ollama"
+      },
+      "models": {
+        "qwen2.5-coder:3b": {
+          "name": "Qwen 2.5 Coder 3B (Snelst op CPU)",
+          "capabilities": {
+            "tools": true,
+            "reasoning": false,
+            "input": ["text"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 8192,
+            "output": 2048
+          }
+        },
+        "qwen2.5-coder:7b": {
+          "name": "Qwen 2.5 Coder 7B (Aanrader voor CPU)",
+          "capabilities": {
+            "tools": true,
+            "reasoning": false,
+            "input": ["text"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 8192,
+            "output": 4096
+          }
+        },
+        "qwen3:14b": {
+          "name": "Qwen 3 14B (Slimmer, langzamer op CPU)",
+          "capabilities": {
+            "tools": true,
+            "reasoning": true,
+            "input": ["text"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 8192,
+            "output": 4096
+          }
+        }
+      }
+    }
+  },
+  "permission": {
+    "read": "allow",
+    "grep": "allow",
+    "glob": "allow",
+    "list": "allow",
+    "edit": "ask",
+    "write": "ask",
+    "bash": {
+      "*": "ask",
+      "git status*": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "php -l*": "allow"
+    }
+  },
+  "watcher": {
+    "ignore": [
+      ".git/**"
+    ]
+  }
+}
